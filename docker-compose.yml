@@ -1,0 +1,18 @@
+services:
+  image-volume:
+    build: .
+    image: image-volume:latest
+    container_name: image-volume
+    environment:
+      # segmented=区间细锁（默认）；legacy=旧版整盘粗锁（复现 504 用）
+      IV_LOCK_MODE: ${IV_LOCK_MODE:-segmented}
+      IV_VOLUME_CAP: ${IV_VOLUME_CAP:-12582912}   # 卷配额 12MiB
+      IV_PORT: "8080"
+    ports:
+      - "${IV_HOST_PORT:-8080}:8080"
+    volumes:
+      - iv_data:/data
+    restart: unless-stopped
+
+volumes:
+  iv_data:

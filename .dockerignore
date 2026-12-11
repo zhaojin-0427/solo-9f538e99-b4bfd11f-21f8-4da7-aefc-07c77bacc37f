@@ -1,0 +1,6 @@
+.runtime-data/
+__pycache__/
+*.pyc
+.git/
+tests/
+*.log
